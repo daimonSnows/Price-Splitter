@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Price Splitter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <header class="header">
+        <div>
+          <h1>Price Splitter</h1>
+          <p class="sub">Divida a conta com gorjeta, centavo por centavo 💸</p>
+        </div>
+        <div class="neon small">
+          <span class="dot"></span>
+        </div>
+      </header>
+
+      <!-- Formulário -->
+      <form id="splitForm" autocomplete="off">
+        <div class="field">
+          <label for="total">Valor total (R$)</label>
+          <input id="total" type="text" inputmode="decimal" placeholder="Ex: 123.45 ou 123,45" />
+        </div>
+
+        <div class="field">
+          <label for="people">Número de pessoas</label>
+          <input id="people" type="number" min="1" value="2" />
+        </div>
+
+        <div class="field">
+          <label for="tip">Gorjeta (%)</label>
+          <input id="tip" type="number" min="0" max="100" value="10" />
+        </div>
+
+        <div class="field">
+          <label for="rounding">Arredondamento</label>
+          <select id="rounding">
+            <option value="no">Exato (distribui centavos)</option>
+            <option value="up">Arredondar pra cima</option>
+            <option value="down">Arredondar pra baixo</option>
+          </select>
+        </div>
+
+        <!-- Novo: checkbox de gorjeta incluída -->
+        <div class="field full check">
+          <label class="check-label">
+            <input id="tipIncluded" type="checkbox" />
+            Gorjeta já incluída no valor total
+          </label>
+          <p class="small">Marque se o total informado já tem os % de serviço embutidos (não soma de novo).</p>
+        </div>
+
+        <div class="field full">
+          <label for="notes">Observação (opcional)</label>
+          <input id="notes" type="text" placeholder="Ex: Jantar de sexta" />
+        </div>
+
+        <div class="actions full">
+          <button class="btn" type="submit">Calcular</button>
+          <button id="resetBtn" class="btn-ghost" type="button">Limpar</button>
+          <button id="copyBtn" class="btn-ghost" type="button">Copiar</button>
+        </div>
+      </form>
+
+      <!-- Resultado -->
+      <section id="out" class="result" hidden>
+        <div class="row">
+          <div>
+            <p class="small" id="totalLabel">Total com gorjeta</p>
+            <p id="totalWithTip" class="big">R$ 0,00</p>
+          </div>
+          <div style="text-align:right">
+            <span id="tipAmount" class="pill">Gorjeta: R$ 0,00</span>
+          </div>
+        </div>
+
+        <div class="row space">
+          <div>
+            <p class="small">Valor por pessoa</p>
+            <p id="perPerson" class="big">R$ 0,00</p>
+            <p id="perPersonExtra" class="small"></p>
+          </div>
+          <div style="text-align:right">
+            <p class="small">Detalhes</p>
+            <p id="peopleCount" class="small"></p>
+          </div>
+        </div>
+
+        <div id="peopleList" class="people-list"></div>
+        <p class="hint">O último cálculo fica salvo no seu navegador.</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
